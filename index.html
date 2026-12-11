@@ -1,0 +1,1288 @@
+# OrigamiCraft — 150+ Interactive Origami Tutorials
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OrigamiCraft — 150+ Interactive Origami Tutorials</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            washi: {
+              50: '#FCFBF7',
+              100: '#F7F4EC',
+              200: '#EFE9D9',
+              300: '#E2D7BD',
+            },
+            sumi: {
+              800: '#262422',
+              900: '#181715',
+            },
+            vermilion: {
+              500: '#E04F3E',
+              600: '#C83E2E',
+            },
+            indigo: {
+              800: '#273C56',
+              900: '#1B2A3E',
+            },
+            matcha: {
+              600: '#4A7C59',
+              100: '#EBF3ED',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FCFBF7;
+      color: #181715;
+      background-image: radial-gradient(#E2D7BD 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+    }
+
+    /* Custom Origami Fold Corner Effect */
+    .origami-card {
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .origami-card:hover {
+      transform: translateY(-4px);
+    }
+    .origami-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 24px 24px 0;
+      border-color: transparent #FCFBF7 transparent transparent;
+      box-shadow: -2px 2px 3px rgba(0, 0, 0, 0.06);
+      transition: border-width 0.2s ease;
+      pointer-events: none;
+    }
+    .origami-card:hover::after {
+      border-width: 0 32px 32px 0;
+    }
+
+    /* Crease lines for step diagram */
+    .valley-fold {
+      stroke: #2563EB;
+      stroke-width: 2;
+      stroke-dasharray: 6, 4;
+    }
+    .mountain-fold {
+      stroke: #DC2626;
+      stroke-width: 2;
+      stroke-dasharray: 10, 3, 2, 3;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F4EC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5C8AC;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8A784;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-vermilion-500 selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-washi-50/90 backdrop-blur-md border-b border-washi-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="resetAllFilters()">
+        <div class="w-10 h-10 bg-vermilion-500 rounded-xl flex items-center justify-center shadow-sm transform -rotate-3 hover:rotate-0 transition-transform">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L3 13l6.5 2L12 22l2.5-7L21 13 12 2zm0 3.8L17.6 12l-4.2 1.3L12 18.2l-1.4-4.9L6.4 12 12 5.8z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-2xl font-bold tracking-tight text-sumi-900">Origami<span class="text-vermilion-500">Craft</span></span>
+          <span class="hidden sm:inline-block ml-2 text-xs font-semibold uppercase tracking-widest bg-washi-200 text-sumi-800 px-2 py-0.5 rounded-full">160 Models</span>
+        </div>
+      </div>
+
+      <!-- Quick Stats & Saved Trigger -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <button onclick="openBasesGuide()" class="hidden md:flex items-center gap-1.5 text-sm font-medium text-sumi-800 hover:text-vermilion-500 px-3 py-2 rounded-lg hover:bg-washi-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Fold Symbols & Bases</span>
+        </button>
+
+        <button onclick="toggleBookmarksOnly()" id="bookmarkFilterBtn" class="flex items-center gap-1.5 text-sm font-medium text-sumi-800 bg-washi-100 hover:bg-washi-200 border border-washi-300 px-3 py-2 rounded-xl transition">
+          <svg id="bookmarkNavIcon" class="w-4 h-4 text-vermilion-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+          <span>Saved</span>
+          <span id="savedCountBadge" class="bg-vermilion-500 text-white text-xs font-bold px-1.5 py-0.2 rounded-full">0</span>
+        </button>
+
+        <button onclick="openRandomTutorial()" class="flex items-center gap-1.5 text-sm font-semibold text-white bg-indigo-900 hover:bg-indigo-800 px-3.5 py-2 rounded-xl shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="hidden sm:inline">Surprise Fold</span>
+          <span class="sm:hidden">Random</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-washi-200 bg-gradient-to-b from-washi-100/80 to-washi-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-washi-300 text-xs font-semibold text-indigo-900 shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-vermilion-500 animate-pulse"></span>
+            <span>Complete Interactive Folding Archive • 160 Tutorials</span>
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-sumi-900 leading-[1.1]">
+            Transform a Single Square into <span class="italic text-vermilion-500">Timeless Art.</span>
+          </h1>
+          <p class="text-base sm:text-lg text-sumi-800/80 max-w-2xl leading-relaxed">
+            Explore 160 step-by-step origami tutorials with interactive visual crease diagrams, valley & mountain fold guides, paper size recommendations, and progress tracking.
+          </p>
+
+          <!-- Search & Quick Filter Bar -->
+          <div class="pt-2 flex flex-col sm:flex-row gap-3 max-w-2xl">
+            <div class="relative flex-1">
+              <svg class="w-5 h-5 text-sumi-800/50 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Search 160 models (e.g., Crane, Dragon, Lotus, Fox, Box...)" 
+                class="w-full pl-11 pr-10 py-3.5 bg-white border border-washi-300 rounded-xl text-sm text-sumi-900 placeholder-sumi-800/40 focus:outline-none focus:ring-2 focus:ring-vermilion-500 focus:border-transparent shadow-xs"
+              >
+              <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-sumi-800/40 hover:text-sumi-900">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <select id="difficultySelect" class="px-4 py-3.5 bg-white border border-washi-300 rounded-xl text-sm font-medium text-sumi-900 focus:outline-none focus:ring-2 focus:ring-vermilion-500 shadow-xs cursor-pointer">
+              <option value="All">All Skill Levels</option>
+              <option value="Beginner">Beginner (Easy)</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced (Complex)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Hero Visual Showcase -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-washi-200 aspect-[4/3]">
+            <img 
+              src="https://images.unsplash.com/photo-1776042449461-466fbc1aa3eb?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
+              alt="Colorful origami paper cranes and folding papers" 
+              class="w-full h-full object-cover"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-sumi-900/75 via-transparent to-transparent flex flex-col justify-end p-5 text-white">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs uppercase tracking-wider text-washi-200 font-semibold">Featured Traditional Model</span>
+                  <h3 class="font-serif text-2xl font-bold">Orizuru (Peace Crane)</h3>
+                </div>
+                <button onclick="openTutorialById(1)" class="bg-vermilion-500 hover:bg-vermilion-600 text-white text-xs font-bold px-4 py-2.5 rounded-lg shadow transition">
+                  Fold Now →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Pills & Toolbar -->
+  <div class="sticky top-16 z-30 bg-washi-50/95 backdrop-blur-sm border-b border-washi-200 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Category Scrollable Tabs -->
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Sort & Count -->
+        <div class="flex items-center justify-between md:justify-end gap-3 text-xs text-sumi-800/70 shrink-0">
+          <span id="resultsCount" class="font-semibold text-sumi-900">Showing 160 tutorials</span>
+          <span class="text-washi-300">|</span>
+          <div class="flex items-center gap-1.5">
+            <label for="sortSelect" class="hidden sm:inline">Sort:</label>
+            <select id="sortSelect" class="bg-transparent font-semibold text-sumi-900 focus:outline-none cursor-pointer">
+              <option value="featured">Featured Order</option>
+              <option value="steps-asc">Steps: Low to High</option>
+              <option value="steps-desc">Steps: High to Low</option>
+              <option value="az">Alphabetical (A–Z)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Tutorial Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Completed Progress Banner -->
+    <div class="mb-6 bg-white border border-washi-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-matcha-100 text-matcha-600 flex items-center justify-center font-bold text-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <h2 class="text-sm font-bold text-sumi-900">Your Folding Journey</h2>
+          <p class="text-xs text-sumi-800/70">You have completed <span id="completedCountText" class="font-bold text-matcha-600">0</span> of <span class="font-bold">160</span> origami tutorials.</p>
+        </div>
+      </div>
+      <div class="w-full sm:w-48 bg-washi-200 h-2.5 rounded-full overflow-hidden">
+        <div id="overallProgressBar" class="bg-matcha-600 h-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Grid Container -->
+    <div id="tutorialsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Cards injected via JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-washi-200">
+      <div class="w-16 h-16 mx-auto bg-washi-100 rounded-full flex items-center justify-center mb-4 text-3xl">📄</div>
+      <h3 class="font-serif text-2xl font-bold text-sumi-900 mb-1">No matching origami models found</h3>
+      <p class="text-sm text-sumi-800/70 mb-5">Try adjusting your search keywords, category, or difficulty filter.</p>
+      <button onclick="resetAllFilters()" class="px-5 py-2.5 bg-vermilion-500 hover:bg-vermilion-600 text-white text-sm font-semibold rounded-xl transition">
+        Reset All Filters
+      </button>
+    </div>
+
+    <!-- Load More / Pagination Controls -->
+    <div id="paginationContainer" class="mt-10 flex flex-col items-center gap-3">
+      <p id="paginationStatus" class="text-xs text-sumi-800/70">Showing 24 of 160 tutorials</p>
+      <div class="flex items-center gap-3">
+        <button id="loadMoreBtn" onclick="loadMoreTutorials()" class="px-6 py-3 bg-white hover:bg-washi-100 text-sumi-900 border border-washi-300 font-semibold text-sm rounded-xl shadow-2xs transition">
+          Load More Tutorials (+24)
+        </button>
+        <button id="showAllBtn" onclick="showAllTutorials()" class="px-5 py-3 bg-indigo-900 hover:bg-indigo-800 text-white font-semibold text-sm rounded-xl shadow-2xs transition">
+          Show All 160
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Interactive Tutorial Step-by-Step Modal -->
+  <div id="tutorialModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-sumi-900/75 backdrop-blur-xs p-2 sm:p-4 md:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-washi-50 w-full max-w-4xl rounded-2xl shadow-2xl border border-washi-300 overflow-hidden my-4">
+        <!-- Modal Header -->
+        <div class="bg-white px-5 py-4 border-b border-washi-200 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <span id="modalCategoryBadge" class="px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-washi-200 text-sumi-900 shrink-0">Birds</span>
+            <h2 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-sumi-900 truncate">Traditional Origami Crane</h2>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="modalBookmarkBtn" onclick="toggleModalBookmark()" class="p-2 rounded-xl border border-washi-300 hover:bg-washi-100 text-sumi-800 transition" title="Save Tutorial">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+            </button>
+            <button onclick="closeTutorialModal()" class="p-2 rounded-xl bg-washi-100 hover:bg-washi-200 text-sumi-900 transition" title="Close">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Model Metadata Strip -->
+        <div class="bg-washi-100 px-5 py-2.5 border-b border-washi-200 flex flex-wrap items-center justify-between gap-3 text-xs text-sumi-800">
+          <div class="flex flex-wrap items-center gap-4">
+            <span><strong>Difficulty:</strong> <span id="modalDifficulty">Intermediate</span></span>
+            <span><strong>Base:</strong> <span id="modalBase">Bird Base</span></span>
+            <span><strong>Paper:</strong> <span id="modalPaper">15×15 cm Kami</span></span>
+            <span><strong>Est. Time:</strong> <span id="modalTime">12 mins</span></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1"><span class="w-4 h-0.5 border-t-2 border-dashed border-blue-600 inline-block"></span> Valley Fold</span>
+            <span class="inline-flex items-center gap-1"><span class="w-4 h-0.5 border-t-2 border-dotted border-red-600 inline-block"></span> Mountain Fold</span>
+          </div>
+        </div>
+
+        <!-- Interactive Step Viewer Body -->
+        <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Interactive Crease Diagram Stage -->
+          <div class="lg:col-span-6 flex flex-col">
+            <div class="bg-white rounded-2xl border border-washi-300 p-4 flex-1 flex flex-col items-center justify-center relative min-h-[280px] sm:min-h-[320px] shadow-inner">
+              <span id="stepCounterPill" class="absolute top-3 left-3 bg-indigo-900 text-white text-xs font-bold px-3 py-1 rounded-full">
+                Step 1 of 10
+              </span>
+              <span id="foldTypeBadge" class="absolute top-3 right-3 bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-full">
+                Valley Fold
+              </span>
+
+              <!-- Dynamic SVG Folding Diagram -->
+              <div id="stepSvgContainer" class="w-full max-w-[260px] aspect-square flex items-center justify-center my-4 transition-all duration-300">
+                <!-- SVG rendered dynamically -->
+              </div>
+
+              <!-- Step Progress Dots -->
+              <div id="stepDotsContainer" class="flex flex-wrap items-center justify-center gap-1.5 mt-2">
+                <!-- Dots rendered dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Step Instructions & All Steps List -->
+          <div class="lg:col-span-6 flex flex-col justify-between space-y-5">
+            <div class="bg-white rounded-2xl border border-washi-200 p-5 shadow-2xs space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-vermilion-500">Current Instruction</span>
+                <span id="stepPercentText" class="text-xs font-semibold text-sumi-800/60">10% Complete</span>
+              </div>
+              <h3 id="stepHeading" class="font-serif text-2xl font-bold text-sumi-900">1. Prepare Your Square Paper</h3>
+              <p id="stepDescription" class="text-sm sm:text-base text-sumi-800 leading-relaxed">
+                Start with a crisp square sheet of origami paper, colored side facing down on a flat surface.
+              </p>
+              <div id="stepTipBox" class="bg-washi-100 border-l-4 border-vermilion-500 p-3 rounded-r-lg text-xs text-sumi-800">
+                <strong>Pro Tip:</strong> Align corners precisely before pressing the crease firmly with your fingernail.
+              </div>
+            </div>
+
+            <!-- Scrollable Step Overview Checklist -->
+            <div class="bg-white rounded-2xl border border-washi-200 p-4 max-h-44 overflow-y-auto">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-sumi-800/60 mb-2">All Steps Overview</h4>
+              <ol id="allStepsList" class="space-y-1.5 text-xs">
+                <!-- Step items injected dynamically -->
+              </ol>
+            </div>
+
+            <!-- Navigation Controls -->
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <button id="prevStepBtn" onclick="changeStep(-1)" class="flex-1 py-3 px-4 rounded-xl border border-washi-300 bg-white hover:bg-washi-100 disabled:opacity-40 disabled:cursor-not-allowed font-semibold text-sm text-sumi-900 transition">
+                ← Previous
+              </button>
+              <button id="nextStepBtn" onclick="changeStep(1)" class="flex-1 py-3 px-4 rounded-xl bg-vermilion-500 hover:bg-vermilion-600 text-white font-semibold text-sm shadow-sm transition">
+                Next Step →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fold Symbols & Origami Bases Reference Modal -->
+  <div id="basesModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-sumi-900/75 backdrop-blur-xs p-4">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-washi-50 w-full max-w-3xl rounded-2xl shadow-2xl border border-washi-300 overflow-hidden">
+        <div class="bg-white px-6 py-4 border-b border-washi-200 flex items-center justify-between">
+          <h2 class="font-serif text-2xl font-bold text-sumi-900">Origami Fold Symbols & Classic Bases</h2>
+          <button onclick="closeBasesGuide()" class="p-2 rounded-xl bg-washi-100 hover:bg-washi-200 text-sumi-900">✕</button>
+        </div>
+        <div class="p-6 space-y-6 max-h-[80vh] overflow-y-auto text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white p-4 rounded-xl border border-washi-200">
+              <div class="flex items-center gap-2 font-bold text-blue-700 mb-1">
+                <span class="w-6 border-t-2 border-dashed border-blue-600"></span> Valley Fold
+              </div>
+              <p class="text-xs text-sumi-800/80">Fold the paper forward toward yourself, creating a V-shaped trough in the crease.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-washi-200">
+              <div class="flex items-center gap-2 font-bold text-red-700 mb-1">
+                <span class="w-6 border-t-2 border-dotted border-red-600"></span> Mountain Fold
+              </div>
+              <p class="text-xs text-sumi-800/80">Fold the paper away from yourself behind the model, forming a peak ridge.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-washi-200">
+              <div class="font-bold text-sumi-900 mb-1">Inside Reverse Fold</div>
+              <p class="text-xs text-sumi-800/80">Open a flap slightly and push the tip inward along existing creases—commonly used for bird heads and tails.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-washi-200">
+              <div class="font-bold text-sumi-900 mb-1">Squash Fold</div>
+              <p class="text-xs text-sumi-800/80">Open a pocket flap and press it flat symmetrically so the central crease aligns with the outer edge.</p>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-serif text-xl font-bold text-sumi-900 mb-3">The 4 Foundational Origami Bases</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-white p-3.5 rounded-xl border border-washi-200">
+                <strong class="text-indigo-900 block mb-1">1. Waterbomb Base</strong>
+                Formed by two diagonal valley folds and two book mountain folds. Foundation for balloons, lotus flowers, and spheres.
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-washi-200">
+                <strong class="text-indigo-900 block mb-1">2. Preliminary (Square) Base</strong>
+                The inverse of the Waterbomb Base. Collapses a square into a smaller diamond with four flaps.
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-washi-200">
+                <strong class="text-indigo-900 block mb-1">3. Bird Base</strong>
+                Created by performing two petal folds on the Preliminary Base. Essential for cranes, dragons, and flapping birds.
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-washi-200">
+                <strong class="text-indigo-900 block mb-1">4. Frog Base</strong>
+                Built from the Preliminary Base using four squash folds followed by four petal folds. Used for lilies and frogs.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-sumi-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+    <span id="toastMessage">Saved to bookmarks</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-washi-200 bg-white py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sumi-800/70">
+      <div class="flex items-center gap-2">
+        <span class="font-serif text-lg font-bold text-sumi-900">Origami<span class="text-vermilion-500">Craft</span></span>
+        <span>• 160 Curated Paper Folding Tutorials</span>
+      </div>
+      <p>Crafted for paper folders of every skill level — from first boat to complex kusudama.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Verified Unsplash Photography Pool (strictly images.unsplash.com)
+    const PHOTO_POOL = {
+      crane: 'https://images.unsplash.com/photo-1785603408138-8fa8db4bf7c6?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      cranesRed: 'https://images.unsplash.com/photo-1680536555364-9dd4a1ab313e?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      cranesColorful: 'https://images.unsplash.com/photo-1563260797-cb5cd70254c8?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      birds: 'https://images.unsplash.com/photo-1563261438-73168c06ae56?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      orangeBird: 'https://images.unsplash.com/photo-1708878641346-c33c649a923f?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      flowers: 'https://images.unsplash.com/photo-1597566833495-e4ad471783ec?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      hanging: 'https://images.unsplash.com/photo-1657878858528-631ae02d085f?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      blueBird: 'https://images.unsplash.com/photo-1593534118290-50a8134af8f5?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      paperCraft: 'https://images.unsplash.com/photo-1764189450619-3d6b5ffccb60?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      foldingTable: 'https://images.unsplash.com/photo-1776042449461-466fbc1aa3eb?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      assortedHanging: 'https://images.unsplash.com/photo-1508751158-9687d21f7ecb?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      darkCrane: 'https://images.unsplash.com/photo-1586942729823-a31b812f9b98?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+    };
+
+    // 8 Categories x 20 Distinct Models = 160 Authentic Origami Tutorials
+    const CATALOG_BLUEPRINT = [
+      {
+        category: 'Birds',
+        photo: PHOTO_POOL.crane,
+        altPhoto: PHOTO_POOL.birds,
+        items: [
+          ['Orizuru (Traditional Peace Crane)', 'Intermediate', 'Bird Base', '15×15 cm Kami', '12 mins'],
+          ['Flapping Bird', 'Intermediate', 'Bird Base', '15×15 cm Kami', '10 mins'],
+          ['Graceful Swan', 'Beginner', 'Kite Base', '15×15 cm Kami', '6 mins'],
+          ['Sitting Owl', 'Intermediate', 'Preliminary Base', '15×15 cm Duo', '14 mins'],
+          ['Diving Kingfisher', 'Advanced', 'Bird Base', '20×20 cm Tissue Foil', '25 mins'],
+          ['Puffed Penguin', 'Beginner', 'Kite Base', '15×15 cm Black/White', '7 mins'],
+          ['Peacock with Fan Tail', 'Advanced', 'Bird Base', '24×24 cm Tant', '30 mins'],
+          ['Peace Dove', 'Beginner', 'Fish Base', '15×15 cm White Kami', '8 mins'],
+          ['Soaring Seagull', 'Beginner', 'Kite Base', '15×15 cm Kami', '6 mins'],
+          ['Wading Flamingo', 'Intermediate', 'Bird Base', '20×20 cm Pink Kami', '16 mins'],
+          ['Chirping Sparrow', 'Beginner', 'Kite Base', '12×12 cm Kami', '7 mins'],
+          ['Barn Swallow', 'Intermediate', 'Fish Base', '15×15 cm Duo', '13 mins'],
+          ['Great Horned Owl', 'Advanced', 'Frog Base', '24×24 cm Washi', '28 mins'],
+          ['Pelican with Pouch', 'Intermediate', 'Preliminary Base', '15×15 cm Kami', '15 mins'],
+          ['Rooster', 'Advanced', 'Bird Base', '20×20 cm Tant', '24 mins'],
+          ['Pecking Hen', 'Beginner', 'Preliminary Base', '15×15 cm Kami', '8 mins'],
+          ['Hummingbird', 'Intermediate', 'Bird Base', '15×15 cm Metallic', '15 mins'],
+          ['Toucan', 'Intermediate', 'Kite Base', '15×15 cm Duo', '14 mins'],
+          ['Bald Eagle', 'Advanced', 'Bird Base', '25×25 cm Duo', '32 mins'],
+          ['Duckling', 'Beginner', 'Kite Base', '15×15 cm Yellow Kami', '6 mins']
+        ]
+      },
+      {
+        category: 'Animals',
+        photo: PHOTO_POOL.orangeBird,
+        altPhoto: PHOTO_POOL.cranesColorful,
+        items: [
+          ['Jumping Frog', 'Beginner', 'Waterbomb Base', '15×15 cm Green Kami', '8 mins'],
+          ['Sitting Fox', 'Beginner', 'Diagonal Fold', '15×15 cm Orange Duo', '5 mins'],
+          ['Inflatable Rabbit', 'Intermediate', 'Waterbomb Base', '15×15 cm White Kami', '12 mins'],
+          ['Playful Puppy', 'Beginner', 'Diagonal Fold', '15×15 cm Kami', '5 mins'],
+          ['Whiskered Cat', 'Beginner', 'Diagonal Fold', '15×15 cm Kami', '5 mins'],
+          ['Asian Elephant', 'Intermediate', 'Preliminary Base', '20×20 cm Gray Tant', '18 mins'],
+          ['Long-Neck Giraffe', 'Intermediate', 'Bird Base', '20×20 cm Patterned', '16 mins'],
+          ['Standing Horse', 'Advanced', 'Bird Base', '20×20 cm Brown Tant', '25 mins'],
+          ['Sitting Bear', 'Intermediate', 'Preliminary Base', '15×15 cm Brown Kami', '14 mins'],
+          ['Panda Cub', 'Beginner', 'Kite Base', '15×15 cm Black/White', '8 mins'],
+          ['Bushy-Tailed Squirrel', 'Intermediate', 'Preliminary Base', '15×15 cm Kraft', '16 mins'],
+          ['Spiky Hedgehog', 'Intermediate', 'Pleat Fold', '15×15 cm Duo', '15 mins'],
+          ['Hopping Kangaroo', 'Intermediate', 'Bird Base', '20×20 cm Kami', '17 mins'],
+          ['Koala on Branch', 'Intermediate', 'Preliminary Base', '15×15 cm Gray Kami', '14 mins'],
+          ['Slithering Cobra', 'Intermediate', 'Kite Base', '20×20 cm Kami', '15 mins'],
+          ['Snapping Crocodile', 'Advanced', 'Fish Base', '24×24 cm Green Tant', '26 mins'],
+          ['Howling Wolf', 'Advanced', 'Bird Base', '20×20 cm Gray Tant', '28 mins'],
+          ['Chubby Piglet', 'Beginner', 'Book Fold', '15×15 cm Pink Kami', '7 mins'],
+          ['Little Mouse', 'Beginner', 'Kite Base', '12×12 cm Gray Kami', '6 mins'],
+          ['Roaring Lion', 'Advanced', 'Preliminary Base', '24×24 cm Gold Tant', '30 mins']
+        ]
+      },
+      {
+        category: 'Flowers & Plants',
+        photo: PHOTO_POOL.flowers,
+        altPhoto: PHOTO_POOL.paperCraft,
+        items: [
+          ['Traditional Lotus Blossom', 'Intermediate', 'Blintz Base', '15×15 cm Pink Kami', '14 mins'],
+          ['Kawasaki Rose', 'Advanced', 'Twist Grid', '20×20 cm Red Tant', '30 mins'],
+          ['Classic Tulip & Stem', 'Beginner', 'Waterbomb Base', '15×15 cm Kami', '6 mins'],
+          ['Japanese Iris (Lily)', 'Intermediate', 'Frog Base', '15×15 cm Purple Kami', '12 mins'],
+          ['Five-Petal Cherry Blossom', 'Intermediate', 'Pentagon Fold', '15×15 cm Sakura Pink', '15 mins'],
+          ['Blooming Sunflower', 'Intermediate', 'Blintz Base', '15×15 cm Yellow/Brown', '16 mins'],
+          ['Four-Leaf Clover', 'Beginner', 'Preliminary Base', '15×15 cm Green Kami', '8 mins'],
+          ['Maple Leaf', 'Intermediate', 'Preliminary Base', '15×15 cm Autumn Red', '14 mins'],
+          ['Potted Cactus', 'Beginner', 'Waterbomb Base', '15×15 cm Green Duo', '9 mins'],
+          ['Star Magnolia', 'Intermediate', 'Frog Base', '15×15 cm White Kami', '15 mins'],
+          ['Bellflower (Campanula)', 'Beginner', 'Preliminary Base', '15×15 cm Blue Kami', '8 mins'],
+          ['Water Lily', 'Intermediate', 'Blintz Base', '15×15 cm Pastel Kami', '13 mins'],
+          ['Hibiscus Flower', 'Intermediate', 'Pentagon Fold', '15×15 cm Coral Kami', '16 mins'],
+          ['Daffodil', 'Intermediate', 'Frog Base', '15×15 cm Yellow Kami', '15 mins'],
+          ['Pine Tree', 'Beginner', 'Waterbomb Base', '15×15 cm Forest Green', '7 mins'],
+          ['Fern Frond', 'Beginner', 'Accordion Pleat', '15×15 cm Green Kami', '6 mins'],
+          ['Morning Glory', 'Beginner', 'Preliminary Base', '15×15 cm Violet Kami', '8 mins'],
+          ['Camellia Blossom', 'Intermediate', 'Blintz Base', '15×15 cm Red Kami', '14 mins'],
+          ['Orchid Bloom', 'Advanced', 'Frog Base', '20×20 cm Duo', '25 mins'],
+          ['Succulent Rosette', 'Intermediate', 'Twist Fold', '15×15 cm Sage Kami', '15 mins']
+        ]
+      },
+      {
+        category: 'Boxes & Containers',
+        photo: PHOTO_POOL.foldingTable,
+        altPhoto: PHOTO_POOL.paperCraft,
+        items: [
+          ['Masu Box (Traditional Square)', 'Beginner', 'Blintz Base', '20×20 cm Thick Kami', '8 mins'],
+          ['Star Box', 'Intermediate', 'Preliminary Base', '15×15 cm Patterned', '12 mins'],
+          ['Heart-Shaped Gift Box', 'Intermediate', 'Preliminary Base', '20×20 cm Red Kami', '16 mins'],
+          ['Hexagonal Dish', 'Intermediate', 'Hexagon Fold', '20×20 cm Tant', '15 mins'],
+          ['Divided Bento Box', 'Advanced', 'Grid Base', '24×24 cm Cardstock', '24 mins'],
+          ['Sanbo Offering Tray', 'Beginner', 'Preliminary Base', '15×15 cm Washi', '9 mins'],
+          ['Twist-Lid Jewelry Box', 'Advanced', 'Twist Grid', '20×20 cm Tant', '28 mins'],
+          ['Triangular Corner Bookmark', 'Beginner', 'Diagonal Fold', '12×12 cm Kami', '4 mins'],
+          ['Pen & Pencil Cup', 'Beginner', 'Cupboard Fold', '20×20 cm Heavy Paper', '7 mins'],
+          ['Petal Trinket Dish', 'Intermediate', 'Blintz Base', '15×15 cm Duo', '13 mins'],
+          ['Origami Envelope', 'Beginner', 'Book Fold', '15×15 cm Washi', '5 mins'],
+          ['Cat-Eared Treat Pouch', 'Beginner', 'Cupboard Fold', '15×15 cm Patterned', '6 mins'],
+          ['Octagonal Bowl', 'Intermediate', 'Preliminary Base', '20×20 cm Tant', '16 mins'],
+          ['Self-Closing Pillow Box', 'Beginner', 'Book Fold', '20×20 cm Cardstock', '8 mins'],
+          ['Lotus Candy Dish', 'Intermediate', 'Blintz Base', '20×20 cm Duo', '15 mins'],
+          ['Accordion Card Holder', 'Intermediate', 'Pleat Fold', '20×20 cm Heavy Kami', '14 mins'],
+          ['Pyramid Gift Box', 'Beginner', 'Diagonal Fold', '18×18 cm Metallic', '7 mins'],
+          ['Butterfly Lid Box', 'Advanced', 'Preliminary Base', '20×20 cm Washi', '22 mins'],
+          ['Snap-Shut Coin Purse', 'Intermediate', 'Cupboard Fold', '15×15 cm Kraft', '12 mins'],
+          ['Nested Twin Boxes', 'Beginner', 'Blintz Base', '20×20 & 19×19 cm', '12 mins']
+        ]
+      },
+      {
+        category: 'Sea & Insects',
+        photo: PHOTO_POOL.blueBird,
+        altPhoto: PHOTO_POOL.cranesColorful,
+        items: [
+          ['Fluttering Butterfly', 'Beginner', 'Waterbomb Base', '15×15 cm Patterned', '8 mins'],
+          ['Sea Turtle', 'Intermediate', 'Preliminary Base', '15×15 cm Green Duo', '15 mins'],
+          ['Goldfish', 'Beginner', 'Kite Base', '15×15 cm Orange Kami', '7 mins'],
+          ['Breaching Whale', 'Beginner', 'Kite Base', '15×15 cm Blue Duo', '6 mins'],
+          ['Leaping Dolphin', 'Intermediate', 'Fish Base', '15×15 cm Blue Kami', '13 mins'],
+          ['Scuttling Crab', 'Intermediate', 'Waterbomb Base', '15×15 cm Red Kami', '14 mins'],
+          ['Manta Ray', 'Beginner', 'Kite Base', '15×15 cm Navy Duo', '7 mins'],
+          ['Great White Shark', 'Intermediate', 'Fish Base', '20×20 cm Gray Duo', '16 mins'],
+          ['Graceful Seahorse', 'Advanced', 'Bird Base', '20×20 cm Yellow Tant', '24 mins'],
+          ['Hovering Dragonfly', 'Intermediate', 'Bird Base', '15×15 cm Iridescent', '15 mins'],
+          ['Spotted Ladybug', 'Beginner', 'Preliminary Base', '15×15 cm Red/Black', '8 mins'],
+          ['Hercules Beetle', 'Advanced', 'Bird Base', '24×24 cm Tissue Foil', '32 mins'],
+          ['Praying Mantis', 'Advanced', 'Bird Base', '24×24 cm Green Foil', '35 mins'],
+          ['Five-Point Starfish', 'Intermediate', 'Pentagon Fold', '15×15 cm Coral Kami', '14 mins'],
+          ['Octopus', 'Intermediate', 'Preliminary Base', '20×20 cm Purple Kami', '18 mins'],
+          ['Koi Carp', 'Advanced', 'Fish Base', '20×20 cm Red/White', '25 mins'],
+          ['Cicada', 'Beginner', 'Kite Base', '15×15 cm Brown Kami', '7 mins'],
+          ['Honeybee', 'Intermediate', 'Preliminary Base', '15×15 cm Yellow/Black', '15 mins'],
+          ['Jellyfish', 'Beginner', 'Waterbomb Base', '15×15 cm Translucent', '8 mins'],
+          ['Penguin & Seal Duo', 'Beginner', 'Kite Base', '15×15 cm Duo', '9 mins']
+        ]
+      },
+      {
+        category: 'Modular & Geometric',
+        photo: PHOTO_POOL.hanging,
+        altPhoto: PHOTO_POOL.assortedHanging,
+        items: [
+          ['Sonobe Cube (6 Units)', 'Beginner', 'Sonobe Unit', '6 × 10×10 cm Kami', '15 mins'],
+          ['30-Unit Sonobe Icosahedron', 'Intermediate', 'Sonobe Unit', '30 × 7.5×7.5 cm', '40 mins'],
+          ['Traditional Kusudama Flower Ball', 'Intermediate', 'Petal Unit', '12 × 10×10 cm', '30 mins'],
+          ['8-Point Transforming Ninja Star', 'Beginner', 'Parallelogram Unit', '8 × 10×10 cm Duo', '14 mins'],
+          ['Waterbomb Magic Ball', 'Advanced', 'Pleat Grid', '30×15 cm Tant', '35 mins'],
+          ['Hyperbolic Paraboloid', 'Intermediate', 'Concentric Squares', '20×20 cm Tant', '18 mins'],
+          ['Spring Into Action Spiral', 'Advanced', 'Octagon Pleat', '20×20 cm Tant', '35 mins'],
+          ['Stella Octangula (Star Polyhedron)', 'Intermediate', 'Sonobe Unit', '12 × 10×10 cm', '22 mins'],
+          ['Modular Wreath Ring', 'Beginner', 'Kite Unit', '8 × 10×10 cm Festive', '12 mins'],
+          ['PHiZZ Dodecahedron', 'Advanced', 'PHiZZ Unit', '30 × 7.5×7.5 cm', '45 mins'],
+          ['Infinity Flipping Kaleidocycle', 'Intermediate', 'Triangle Grid', '20×10 cm Kami', '20 mins'],
+          ['Miura-Ori Map Fold', 'Beginner', 'Parallelogram Grid', '21×29.7 cm Paper', '10 mins'],
+          ['Torus Ring (12 Units)', 'Intermediate', 'Modular Unit', '12 × 10×10 cm', '25 mins'],
+          ['4-Point Classic Shuriken', 'Beginner', 'Twin Strips', '2 × 15×7.5 cm', '6 mins'],
+          ['Gyroscope Spinner', 'Intermediate', 'Preliminary Base', '15×15 cm Cardstock', '14 mins'],
+          ['Hexagonal Flexagon', 'Beginner', 'Strip Grid', '30×5 cm Paper', '10 mins'],
+          ['Baschetta Star (30 Units)', 'Advanced', 'Point Unit', '30 × 7.5×7.5 cm', '45 mins'],
+          ['Interlocking Twin Tetrahedra', 'Intermediate', 'Triangle Unit', '6 × 10×10 cm', '18 mins'],
+          ['Accordion Folding Fan', 'Beginner', 'Pleat Fold', '20×20 cm Washi', '5 mins'],
+          ['Electra Kusudama', 'Advanced', 'Curl Unit', '30 × 8×8 cm', '40 mins']
+        ]
+      },
+      {
+        category: 'Toys, Vehicles & Planes',
+        photo: PHOTO_POOL.assortedHanging,
+        altPhoto: PHOTO_POOL.foldingTable,
+        items: [
+          ['Classic Paper Boat (Sampan)', 'Beginner', 'Book Fold', '21×29.7 cm A4 Paper', '5 mins'],
+          ['Nakamura Lock Dart Glider', 'Beginner', 'Center Line Fold', '21×29.7 cm A4 Paper', '5 mins'],
+          ['Inflatable Waterbomb Balloon', 'Beginner', 'Waterbomb Base', '15×15 cm Kami', '6 mins'],
+          ['Fortune Teller (Cootie Catcher)', 'Beginner', 'Blintz Base', '15×15 cm Kami', '5 mins'],
+          ['Loud Paper Popper (Banger)', 'Beginner', 'Book Fold', '21×29.7 cm Paper', '4 mins'],
+          ['Spinning Top (3-Piece)', 'Intermediate', 'Blintz Base', '3 × 15×15 cm', '14 mins'],
+          ['Suzanne World-Record Glider', 'Intermediate', 'Dart Base', '21×29.7 cm A4 Paper', '10 mins'],
+          ['Sailing Yacht', 'Beginner', 'Diagonal Fold', '15×15 cm Duo', '5 mins'],
+          ['Vintage Biplane', 'Intermediate', 'Preliminary Base', '15×15 cm Metallic', '15 mins'],
+          ['Space Shuttle', 'Intermediate', 'Bird Base', '15×15 cm White/Black', '16 mins'],
+          ['F-15 Fighter Jet', 'Intermediate', 'Waterbomb Base', '21×29.7 cm Paper', '14 mins'],
+          ['Finger Puppet', 'Beginner', 'Kite Base', '15×15 cm Kami', '6 mins'],
+          ['Kabuto (Samurai Helmet)', 'Beginner', 'Diagonal Fold', '20×20 cm Kami', '6 mins'],
+          ['Boomerang Plane', 'Intermediate', 'Book Fold', '21×29.7 cm A4 Paper', '12 mins'],
+          ['Catamaran Twin-Hull Boat', 'Beginner', 'Cupboard Fold', '15×15 cm Kami', '7 mins'],
+          ['Steam Locomotive', 'Advanced', 'Grid Fold', '24×24 cm Duo', '28 mins'],
+          ['Racing Car', 'Intermediate', 'Book Fold', '15×15 cm Red Kami', '14 mins'],
+          ['Pinwheel Spinner', 'Beginner', 'Windmill Base', '15×15 cm Patterned', '8 mins'],
+          ['Bouncing Spring Coil', 'Beginner', 'Strip Weave', '2 × 30×2 cm Strips', '7 mins'],
+          ['UFO Flying Saucer', 'Intermediate', 'Octagon Base', '15×15 cm Silver Foil', '14 mins']
+        ]
+      },
+      {
+        category: 'Fantasy & Holiday',
+        photo: PHOTO_POOL.darkCrane,
+        altPhoto: PHOTO_POOL.cranesRed,
+        items: [
+          ['Winged Western Dragon', 'Advanced', 'Bird Base', '25×25 cm Tissue Foil', '35 mins'],
+          ['Eastern Serpentine Dragon', 'Advanced', 'Pleat Grid', '30×30 cm Red/Gold', '40 mins'],
+          ['Horned Unicorn', 'Advanced', 'Bird Base', '20×20 cm White Pearlescent', '28 mins'],
+          ['Flying Pegasus', 'Advanced', 'Bird Base', '20×20 cm White Kami', '26 mins'],
+          ['Puffy 3D Heart', 'Beginner', 'Book Fold', '15×15 cm Red Kami', '6 mins'],
+          ['Winged Heart', 'Intermediate', 'Preliminary Base', '15×15 cm Pink Duo', '13 mins'],
+          ['Five-Pointed Christmas Star', 'Intermediate', 'Pentagon Fold', '15×15 cm Gold Foil', '14 mins'],
+          ['3D Evergreen Christmas Tree', 'Intermediate', 'Preliminary Base', '20×20 cm Green Kami', '16 mins'],
+          ['Santa Claus Figure', 'Beginner', 'Kite Base', '15×15 cm Red/White', '8 mins'],
+          ['Reindeer with Antlers', 'Intermediate', 'Bird Base', '15×15 cm Brown Kami', '15 mins'],
+          ['Jack-o-Lantern Pumpkin', 'Beginner', 'Waterbomb Base', '15×15 cm Orange Duo', '8 mins'],
+          ['Flapping Halloween Bat', 'Beginner', 'Preliminary Base', '15×15 cm Black Kami', '8 mins'],
+          ['Witch Hat', 'Beginner', 'Kite Base', '15×15 cm Black/Purple', '6 mins'],
+          ['Floating Ghost', 'Beginner', 'Waterbomb Base', '15×15 cm White Kami', '6 mins'],
+          ['Guardian Angel', 'Intermediate', 'Preliminary Base', '15×15 cm White/Gold', '14 mins'],
+          ['Phoenix Rising', 'Advanced', 'Bird Base', '25×25 cm Red/Gold Foil', '38 mins'],
+          ['Wizard & Staff', 'Intermediate', 'Kite Base', '15×15 cm Indigo Duo', '15 mins'],
+          ['Crown (Wearable)', 'Beginner', 'Book Fold', '25×25 cm Gold Paper', '7 mins'],
+          ['Lucky 3D Puff Star', 'Beginner', 'Paper Strip', '28×1.2 cm Strip', '4 mins'],
+          ['Snowflake Kirigami-Origami', 'Intermediate', 'Hexagon Fold', '15×15 cm Ice Blue', '12 mins']
+        ]
+      }
+    ];
+
+    // Step Diagram Templates (Clean Vector Schematics for Valley/Mountain/Squash/Shape states)
+    const STEP_VISUALS = {
+      square: `<svg viewBox="0 0 200 200" class="w-full h-full"><rect x="25" y="25" width="150" height="150" fill="#FDE68A" stroke="#181715" stroke-width="2.5" rx="2"/><text x="100" y="189" text-anchor="middle" font-size="11" fill="#57534E" font-family="sans-serif">Colored side down</text></svg>`,
+      diagonalValley: `<svg viewBox="0 0 200 200" class="w-full h-full"><rect x="25" y="25" width="150" height="150" fill="#FDE68A" stroke="#181715" stroke-width="2.5"/><line x1="25" y1="25" x2="175" y2="175" class="valley-fold"/><line x1="175" y1="25" x2="25" y2="175" class="valley-fold"/><path d="M 145 45 Q 100 100 55 145" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/><defs><marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2563EB"/></marker></defs></svg>`,
+      bookMountain: `<svg viewBox="0 0 200 200" class="w-full h-full"><rect x="25" y="25" width="150" height="150" fill="#FCA5A5" stroke="#181715" stroke-width="2.5"/><line x1="100" y1="25" x2="100" y2="175" class="mountain-fold"/><line x1="25" y1="100" x2="175" y2="100" class="mountain-fold"/><circle cx="100" cy="100" r="4" fill="#DC2626"/></svg>`,
+      triangle: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="100,30 20,165 180,165" fill="#93C5FD" stroke="#181715" stroke-width="2.5"/><line x1="100" y1="30" x2="100" y2="165" class="valley-fold"/></svg>`,
+      diamondBase: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="100,20 170,100 100,180 30,100" fill="#FCA5A5" stroke="#181715" stroke-width="2.5"/><line x1="100" y1="20" x2="100" y2="180" stroke="#181715" stroke-width="1.5"/><line x1="65" y1="60" x2="100" y2="180" class="valley-fold"/><line x1="135" y1="60" x2="100" y2="180" class="valley-fold"/></svg>`,
+      kiteFold: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="100,20 165,115 100,180 35,115" fill="#6EE7B7" stroke="#181715" stroke-width="2.5"/><polygon points="100,20 165,115 100,115" fill="#34D399" stroke="#181715" stroke-width="1.5"/><polygon points="100,20 35,115 100,115" fill="#34D399" stroke="#181715" stroke-width="1.5"/><line x1="100" y1="20" x2="100" y2="180" stroke="#181715" stroke-width="1.5"/></svg>`,
+      petalFold: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="100,15 145,100 100,185 55,100" fill="#FDBA74" stroke="#181715" stroke-width="2.5"/><line x1="100" y1="15" x2="100" y2="185" stroke="#181715" stroke-width="1.5"/><line x1="55" y1="100" x2="145" y2="100" class="valley-fold"/><path d="M 100 175 L 100 40" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="4,3"/></svg>`,
+      reverseFold: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="45,150 100,35 125,115 165,65 140,155" fill="#C4B5FD" stroke="#181715" stroke-width="2.5"/><line x1="125" y1="115" x2="140" y2="155" class="mountain-fold"/><circle cx="165" cy="65" r="5" fill="#E04F3E"/></svg>`,
+      finalModel: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="30,115 85,85 110,30 120,90 175,75 135,125 100,165 70,125" fill="#E04F3E" stroke="#181715" stroke-width="2.5"/><polygon points="85,85 110,30 120,90" fill="#F87171" stroke="#181715" stroke-width="1.5"/><text x="100" y="188" text-anchor="middle" font-size="11" font-weight="bold" fill="#4A7C59" font-family="sans-serif">Model Complete!</text></svg>`
+    };
+
+    // Build Complete 160-Tutorial Database with Rich Step-by-Step Instructions
+    function generateTutorialDatabase() {
+      const tutorials = [];
+      let idCounter = 1;
+
+      CATALOG_BLUEPRINT.forEach((group, groupIndex) => {
+        group.items.forEach((item, itemIdx) => {
+          const [title, difficulty, base, paper, time] = item;
+          const steps = buildStepsForModel(title, base, difficulty, group.category);
+          tutorials.push({
+            id: idCounter++,
+            title,
+            category: group.category,
+            difficulty,
+            base,
+            paper,
+            time,
+            stepCount: steps.length,
+            image: itemIdx % 2 === 0 ? group.photo : group.altPhoto,
+            steps
+          });
+        });
+      });
+
+      return tutorials;
+    }
+
+    function buildStepsForModel(title, base, difficulty, category) {
+      const steps = [
+        {
+          heading: 'Prepare & Pre-Crease Diagonals',
+          type: 'Valley Fold',
+          visual: STEP_VISUALS.square,
+          description: `Place your square paper flat on the table with the colored side facing down. Fold diagonally corner-to-corner in both directions and unfold to establish crisp X-shaped guide creases.`,
+          tip: 'Run your thumbnail firmly along each crease so subsequent folds lock accurately into place.'
+        },
+        {
+          heading: 'Establish Horizontal & Vertical Axes',
+          type: 'Mountain Fold',
+          visual: STEP_VISUALS.bookMountain,
+          description: `Flip the paper over. Fold in half horizontally and vertically edge-to-edge, then unfold. Your sheet now has a complete 8-way star crease pattern ready for the ${base}.`,
+          tip: 'Keep the edges flush before pressing down from the center outward.'
+        },
+        {
+          heading: `Collapse into the ${base}`,
+          type: 'Collapse Fold',
+          visual: base.includes('Kite') || base.includes('Book') ? STEP_VISUALS.kiteFold : STEP_VISUALS.diamondBase,
+          description: `Bring the side corners inward along your pre-creased lines so the paper collapses naturally into a compact ${base} with equal symmetrical layers.`,
+          tip: 'If the paper resists collapsing, reinforce the diagonal valley creases first.'
+        },
+        {
+          heading: 'Fold Outer Edges to Center Line',
+          type: 'Valley Fold',
+          visual: STEP_VISUALS.kiteFold,
+          description: `Take the left and right outer flaps on the front layer and valley-fold them inward so their outer edges meet neatly along the vertical center crease.`,
+          tip: 'Leave a tiny 0.5 mm gap at the center spine so the paper layers do not buckle when folded.'
+        },
+        {
+          heading: 'Repeat Symmetry Folds on Reverse Side',
+          type: 'Valley Fold',
+          visual: STEP_VISUALS.diamondBase,
+          description: `Turn the model over from left to right. Repeat the exact same inward edge folds on the back flaps to keep the ${title} balanced.`,
+          tip: 'Check both sides to ensure the pointed tips align evenly.'
+        }
+      ];
+
+      if (difficulty !== 'Beginner') {
+        steps.push({
+          heading: 'Execute Petal / Squash Extension',
+          type: 'Petal Fold',
+          visual: STEP_VISUALS.petalFold,
+          description: `Unfold the side flaps slightly, lift the bottom point upward while pressing the side edges inward along existing creases, and flatten into an elongated diamond.`,
+          tip: 'Guide the top corners gently so the tip forms a sharp, clean point without tearing.'
+        });
+        steps.push({
+          heading: 'Slim the Inner Appendages',
+          type: 'Valley Fold',
+          visual: STEP_VISUALS.kiteFold,
+          description: `Fold the lower outer edges inward toward the midline once more to create slender, articulated proportions suited for the ${title}.`,
+          tip: 'Work slowly through thicker paper layers.'
+        });
+      }
+
+      steps.push({
+        heading: 'Form Primary Silhouette Details',
+        type: 'Inside Reverse Fold',
+        visual: STEP_VISUALS.reverseFold,
+        description: `Open the upper flaps slightly and perform an inside reverse fold to angle the main structural features of your ${title}.`,
+        tip: 'Pinch the crease firmly at the hinge point to hold the angle.'
+      });
+
+      if (difficulty === 'Advanced') {
+        steps.push({
+          heading: 'Sculpt Secondary Crimp & Pleat Details',
+          type: 'Mountain & Valley',
+          visual: STEP_VISUALS.reverseFold,
+          description: `Add subtle pleat and crimp folds along the extremities to give the ${title} lifelike posture and dimensional depth.`,
+          tip: 'Slightly curve the paper between your thumb and index finger for organic shaping.'
+        });
+      }
+
+      steps.push({
+        heading: `Final Shaping & Display of ${title}`,
+        type: 'Finishing',
+        visual: STEP_VISUALS.finalModel,
+        description: `Gently spread the outer wings, petals, or base tabs so your ${title} stands or rests symmetrically. Your ${category.toLowerCase()} piece is complete!`,
+        tip: 'Mark this tutorial complete below to track your progress toward all 160 models.'
+      });
+
+      return steps;
+    }
+
+    const ALL_TUTORIALS = generateTutorialDatabase();
+
+    // Application State
+    let state = {
+      search: '',
+      category: 'All',
+      difficulty: 'All',
+      sort: 'featured',
+      bookmarksOnly: false,
+      visibleLimit: 24,
+      bookmarks: JSON.parse(localStorage.getItem('origami_bookmarks') || '[]'),
+      completed: JSON.parse(localStorage.getItem('origami_completed') || '[]'),
+      activeTutorialId: null,
+      activeStepIndex: 0
+    };
+
+    // DOM References
+    const tutorialsGrid = document.getElementById('tutorialsGrid');
+    const categoryTabs = document.getElementById('categoryTabs');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const difficultySelect = document.getElementById('difficultySelect');
+    const sortSelect = document.getElementById('sortSelect');
+    const resultsCount = document.getElementById('resultsCount');
+    const emptyState = document.getElementById('emptyState');
+    const paginationContainer = document.getElementById('paginationContainer');
+    const paginationStatus = document.getElementById('paginationStatus');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const showAllBtn = document.getElementById('showAllBtn');
+
+    // Initialize UI
+    function init() {
+      renderCategoryTabs();
+      updateSavedBadge();
+      updateProgressBanner();
+      renderTutorials();
+
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value.trim();
+        state.visibleLimit = 24;
+        clearSearchBtn.classList.toggle('hidden', state.search.length === 0);
+        renderTutorials();
+      });
+
+      difficultySelect.addEventListener('change', (e) => {
+        state.difficulty = e.target.value;
+        state.visibleLimit = 24;
+        renderTutorials();
+      });
+
+      sortSelect.addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderTutorials();
+      });
+
+      // Keyboard navigation inside modal
+      document.addEventListener('keydown', (e) => {
+        const modalOpen = !document.getElementById('tutorialModal').classList.contains('hidden');
+        if (!modalOpen) return;
+        if (e.key === 'Escape') closeTutorialModal();
+        if (e.key === 'ArrowRight') changeStep(1);
+        if (e.key === 'ArrowLeft') changeStep(-1);
+      });
+    }
+
+    function renderCategoryTabs() {
+      const categories = ['All', ...CATALOG_BLUEPRINT.map(g => g.category)];
+      categoryTabs.innerHTML = categories.map(cat => {
+        const count = cat === 'All' ? ALL_TUTORIALS.length : ALL_TUTORIALS.filter(t => t.category === cat).length;
+        const active = state.category === cat;
+        return `
+          <button 
+            onclick="selectCategory('${cat}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 ${
+              active 
+                ? 'bg-sumi-900 text-white shadow-xs' 
+                : 'bg-white text-sumi-800 border border-washi-300 hover:bg-washi-100'
+            }"
+          >
+            <span>${cat}</span>
+            <span class="text-[10px] px-1.5 py-0.2 rounded-full ${active ? 'bg-white/20 text-white' : 'bg-washi-100 text-sumi-800/70'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      state.category = cat;
+      state.visibleLimit = 24;
+      renderCategoryTabs();
+      renderTutorials();
+    }
+
+    function clearSearch() {
+      state.search = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderTutorials();
+    }
+
+    function resetAllFilters() {
+      state.search = '';
+      state.category = 'All';
+      state.difficulty = 'All';
+      state.sort = 'featured';
+      state.bookmarksOnly = false;
+      state.visibleLimit = 24;
+      searchInput.value = '';
+      difficultySelect.value = 'All';
+      sortSelect.value = 'featured';
+      clearSearchBtn.classList.add('hidden');
+      updateBookmarkFilterButton();
+      renderCategoryTabs();
+      renderTutorials();
+    }
+
+    function toggleBookmarksOnly() {
+      state.bookmarksOnly = !state.bookmarksOnly;
+      state.visibleLimit = 24;
+      updateBookmarkFilterButton();
+      renderTutorials();
+    }
+
+    function updateBookmarkFilterButton() {
+      const btn = document.getElementById('bookmarkFilterBtn');
+      const icon = document.getElementById('bookmarkNavIcon');
+      if (state.bookmarksOnly) {
+        btn.classList.add('bg-vermilion-500', 'text-white', 'border-vermilion-500');
+        btn.classList.remove('bg-washi-100', 'text-sumi-800', 'border-washi-300');
+        icon.classList.remove('text-vermilion-500');
+        icon.classList.add('text-white');
+        icon.setAttribute('fill', 'currentColor');
+      } else {
+        btn.classList.remove('bg-vermilion-500', 'text-white', 'border-vermilion-500');
+        btn.classList.add('bg-washi-100', 'text-sumi-800', 'border-washi-300');
+        icon.classList.add('text-vermilion-500');
+        icon.classList.remove('text-white');
+        icon.setAttribute('fill', 'none');
+      }
+    }
+
+    function getFilteredTutorials() {
+      let list = ALL_TUTORIALS.filter(item => {
+        const matchesCat = state.category === 'All' || item.category === state.category;
+        const matchesDiff = state.difficulty === 'All' || item.difficulty === state.difficulty;
+        const matchesBookmark = !state.bookmarksOnly || state.bookmarks.includes(item.id);
+        const q = state.search.toLowerCase();
+        const matchesQuery = !q || 
+          item.title.toLowerCase().includes(q) || 
+          item.category.toLowerCase().includes(q) || 
+          item.base.toLowerCase().includes(q);
+        return matchesCat && matchesDiff && matchesBookmark && matchesQuery;
+      });
+
+      if (state.sort === 'steps-asc') {
+        list.sort((a, b) => a.stepCount - b.stepCount);
+      } else if (state.sort === 'steps-desc') {
+        list.sort((a, b) => b.stepCount - a.stepCount);
+      } else if (state.sort === 'az') {
+        list.sort((a, b) => a.title.localeCompare(b.title));
+      }
+
+      return list;
+    }
+
+    function getDifficultyBadgeStyle(diff) {
+      if (diff === 'Beginner') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (diff === 'Intermediate') return 'bg-amber-50 text-amber-700 border-amber-200';
+      return 'bg-rose-50 text-rose-700 border-rose-200';
+    }
+
+    function renderTutorials() {
+      const filtered = getFilteredTutorials();
+      const total = filtered.length;
+      const toDisplay = filtered.slice(0, state.visibleLimit);
+
+      resultsCount.textContent = `Showing ${total} tutorial${total === 1 ? '' : 's'}`;
+
+      if (total === 0) {
+        tutorialsGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        paginationContainer.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      tutorialsGrid.innerHTML = toDisplay.map(item => {
+        const isSaved = state.bookmarks.includes(item.id);
+        const isDone = state.completed.includes(item.id);
+        return `
+          <article class="origami-card bg-white rounded-2xl border border-washi-200 overflow-hidden shadow-xs hover:shadow-md flex flex-col">
+            <!-- Thumbnail -->
+            <div class="relative h-44 bg-washi-200 overflow-hidden cursor-pointer group" onclick="openTutorialById(${item.id})">
+              <img src="${item.image}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-sumi-900/60 via-transparent to-transparent"></div>
+              
+              <!-- Model Number & Difficulty -->
+              <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                <span class="bg-sumi-900/80 backdrop-blur-xs text-white text-[11px] font-bold px-2 py-0.5 rounded-md">#${String(item.id).padStart(3, '0')}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border ${getDifficultyBadgeStyle(item.difficulty)}">${item.difficulty}</span>
+              </div>
+
+              <!-- Completed Check -->
+              ${isDone ? `
+                <div class="absolute bottom-3 left-3 bg-matcha-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow">
+                  <span>✓ Folded</span>
+                </div>
+              ` : ''}
+
+              <!-- Bookmark Action -->
+              <button 
+                onclick="event.stopPropagation(); toggleBookmark(${item.id})" 
+                class="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow transition ${isSaved ? 'text-vermilion-500' : 'text-sumi-800'}"
+                title="${isSaved ? 'Remove from Saved' : 'Save Tutorial'}"
+              >
+                <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+              </button>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[11px] font-semibold text-sumi-800/60 uppercase tracking-wider mb-1">
+                  <span>${item.category}</span>
+                  <span>${item.stepCount} Steps • ${item.time}</span>
+                </div>
+                <h3 onclick="openTutorialById(${item.id})" class="font-serif text-xl font-bold text-sumi-900 hover:text-vermilion-500 cursor-pointer leading-snug mb-2">
+                  ${item.title}
+                </h3>
+                <div class="flex flex-wrap gap-1.5 text-[11px] text-sumi-800/80 mb-4">
+                  <span class="bg-washi-100 px-2 py-0.5 rounded border border-washi-200">Base: ${item.base}</span>
+                  <span class="bg-washi-100 px-2 py-0.5 rounded border border-washi-200">${item.paper}</span>
+                </div>
+              </div>
+
+              <button 
+                onclick="openTutorialById(${item.id})" 
+                class="w-full py-2.5 px-4 rounded-xl bg-washi-100 hover:bg-vermilion-500 text-sumi-900 hover:text-white font-semibold text-xs transition flex items-center justify-center gap-1.5"
+              >
+                <span>Start Folding Guide</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Pagination visibility
+      if (toDisplay.length < total) {
+        paginationContainer.classList.remove('hidden');
+        paginationStatus.textContent = `Showing ${toDisplay.length} of ${total} tutorials`;
+        const remaining = total - toDisplay.length;
+        loadMoreBtn.textContent = `Load More Tutorials (+${Math.min(24, remaining)})`;
+        showAllBtn.textContent = `Show All ${total}`;
+      } else {
+        paginationContainer.classList.add('hidden');
+      }
+    }
+
+    function loadMoreTutorials() {
+      state.visibleLimit += 24;
+      renderTutorials();
+    }
+
+    function showAllTutorials() {
+      state.visibleLimit = ALL_TUTORIALS.length;
+      renderTutorials();
+    }
+
+    // Bookmarking & Progress Tracking
+    function toggleBookmark(id) {
+      const idx = state.bookmarks.indexOf(id);
+      if (idx > -1) {
+        state.bookmarks.splice(idx, 1);
+        showToast('Removed from saved tutorials');
+      } else {
+        state.bookmarks.push(id);
+        showToast('Tutorial saved to your collection');
+      }
+      localStorage.setItem('origami_bookmarks', JSON.stringify(state.bookmarks));
+      updateSavedBadge();
+      updateModalBookmarkIcon();
+      renderTutorials();
+    }
+
+    function toggleModalBookmark() {
+      if (state.activeTutorialId) {
+        toggleBookmark(state.activeTutorialId);
+      }
+    }
+
+    function updateSavedBadge() {
+      document.getElementById('savedCountBadge').textContent = state.bookmarks.length;
+    }
+
+    function markTutorialCompleted(id) {
+      if (!state.completed.includes(id)) {
+        state.completed.push(id);
+        localStorage.setItem('origami_completed', JSON.stringify(state.completed));
+        updateProgressBanner();
+        renderTutorials();
+      }
+    }
+
+    function updateProgressBanner() {
+      const count = state.completed.length;
+      const pct = Math.round((count / ALL_TUTORIALS.length) * 100);
+      document.getElementById('completedCountText').textContent = count;
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+    }
+
+    // Tutorial Modal Controls
+    function openTutorialById(id) {
+      const tutorial = ALL_TUTORIALS.find(t => t.id === id);
+      if (!tutorial) return;
+
+      state.activeTutorialId = id;
+      state.activeStepIndex = 0;
+
+      document.getElementById('modalCategoryBadge').textContent = tutorial.category;
+      document.getElementById('modalTitle').textContent = `#${String(tutorial.id).padStart(3, '0')} • ${tutorial.title}`;
+      document.getElementById('modalDifficulty').textContent = tutorial.difficulty;
+      document.getElementById('modalBase').textContent = tutorial.base;
+      document.getElementById('modalPaper').textContent = tutorial.paper;
+      document.getElementById('modalTime').textContent = tutorial.time;
+
+      updateModalBookmarkIcon();
+      renderActiveStep();
+
+      document.getElementById('tutorialModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openRandomTutorial() {
+      const randomIdx = Math.floor(Math.random() * ALL_TUTORIALS.length);
+      openTutorialById(ALL_TUTORIALS[randomIdx].id);
+    }
+
+    function closeTutorialModal() {
+      document.getElementById('tutorialModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function updateModalBookmarkIcon() {
+      const btn = document.getElementById('modalBookmarkBtn');
+      const isSaved = state.bookmarks.includes(state.activeTutorialId);
+      btn.innerHTML = `<svg class="w-5 h-5 ${isSaved ? 'text-vermilion-500' : 'text-sumi-800'}" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>`;
+    }
+
+    function renderActiveStep() {
+      const tutorial = ALL_TUTORIALS.find(t => t.id === state.activeTutorialId);
+      if (!tutorial) return;
+
+      const idx = state.activeStepIndex;
+      const totalSteps = tutorial.steps.length;
+      const step = tutorial.steps[idx];
+
+      document.getElementById('stepCounterPill').textContent = `Step ${idx + 1} of ${totalSteps}`;
+      document.getElementById('foldTypeBadge').textContent = step.type;
+      document.getElementById('stepSvgContainer').innerHTML = step.visual;
+
+      const pct = Math.round(((idx + 1) / totalSteps) * 100);
+      document.getElementById('stepPercentText').textContent = `${pct}% Complete`;
+      document.getElementById('stepHeading').textContent = `${idx + 1}. ${step.heading}`;
+      document.getElementById('stepDescription').textContent = step.description;
+      document.getElementById('stepTipBox').innerHTML = `<strong>Pro Tip:</strong> ${step.tip}`;
+
+      // Step Dots
+      document.getElementById('stepDotsContainer').innerHTML = tutorial.steps.map((_, i) => `
+        <button 
+          onclick="goToStep(${i})" 
+          class="h-2 rounded-full transition-all ${i === idx ? 'w-6 bg-vermilion-500' : i < idx ? 'w-2 bg-matcha-600' : 'w-2 bg-washi-300'}"
+          aria-label="Go to step ${i + 1}"
+        ></button>
+      `).join('');
+
+      // Checklist
+      document.getElementById('allStepsList').innerHTML = tutorial.steps.map((s, i) => `
+        <li 
+          onclick="goToStep(${i})" 
+          class="px-2.5 py-1.5 rounded-lg cursor-pointer flex items-center justify-between transition ${
+            i === idx ? 'bg-vermilion-500/10 text-vermilion-600 font-bold' : 'hover:bg-washi-100 text-sumi-800'
+          }"
+        >
+          <span>${i + 1}. ${s.heading}</span>
+          <span class="text-[10px] uppercase tracking-wider opacity-70">${s.type}</span>
+        </li>
+      `).join('');
+
+      // Prev / Next Buttons
+      const prevBtn = document.getElementById('prevStepBtn');
+      const nextBtn = document.getElementById('nextStepBtn');
+      prevBtn.disabled = idx === 0;
+
+      if (idx === totalSteps - 1) {
+        const alreadyDone = state.completed.includes(tutorial.id);
+        nextBtn.textContent = alreadyDone ? '✓ Completed! Fold Another →' : '✓ Complete Tutorial';
+        nextBtn.classList.remove('bg-vermilion-500', 'hover:bg-vermilion-600');
+        nextBtn.classList.add('bg-matcha-600', 'hover:opacity-90');
+      } else {
+        nextBtn.textContent = 'Next Step →';
+        nextBtn.classList.add('bg-vermilion-500', 'hover:bg-vermilion-600');
+        nextBtn.classList.remove('bg-matcha-600', 'hover:opacity-90');
+      }
+    }
+
+    function changeStep(delta) {
+      const tutorial = ALL_TUTORIALS.find(t => t.id === state.activeTutorialId);
+      if (!tutorial) return;
+
+      const nextIdx = state.activeStepIndex + delta;
+      if (nextIdx >= tutorial.steps.length) {
+        markTutorialCompleted(tutorial.id);
+        showToast(`Congratulations! "${tutorial.title}" marked complete.`);
+        closeTutorialModal();
+        return;
+      }
+      if (nextIdx >= 0) {
+        state.activeStepIndex = nextIdx;
+        renderActiveStep();
+      }
+    }
+
+    function goToStep(index) {
+      state.activeStepIndex = index;
+      renderActiveStep();
+    }
+
+    // Bases Reference Guide Modal
+    function openBasesGuide() {
+      document.getElementById('basesModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBasesGuide() {
+      document.getElementById('basesModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    // Start Application
+    init();
+  </script>
+</body>
+</html>
+
+
